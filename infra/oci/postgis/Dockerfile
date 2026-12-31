@@ -9,10 +9,15 @@ LABEL org.opencontainers.image.source="https://github.com/ghdtjdwn/geuneul" \
 
 ARG POSTGIS_VERSION=3.6.4+dfsg-2.pgdg12+1
 
+# PGDG drops superseded versions from the main repository; its signed archive keeps the pinned one.
 RUN set -eux; \
     apt-get update; \
+    apt-get install -y --no-install-recommends ca-certificates; \
+    . /etc/os-release; \
+    echo "deb [signed-by=/usr/local/share/keyrings/postgres.gpg.asc] https://apt-archive.postgresql.org/pub/repos/apt ${VERSION_CODENAME}-pgdg-archive main" \
+      > /etc/apt/sources.list.d/pgdg-archive.list; \
+    apt-get update; \
     apt-get install -y --no-install-recommends \
-      ca-certificates \
       "postgresql-${PG_MAJOR}-postgis-3=${POSTGIS_VERSION}" \
       "postgresql-${PG_MAJOR}-postgis-3-scripts=${POSTGIS_VERSION}"; \
     rm -rf /var/lib/apt/lists/*

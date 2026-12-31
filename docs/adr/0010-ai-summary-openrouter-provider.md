@@ -82,6 +82,11 @@ Mistral(`mistral-small-latest`, 무료 티어)을 최종 프라이머리로 선�
 위험 정보를 공포 조장 없이 순화" 표현이 같은 시스템 프롬프트로 비교했을 때 SambaNova보다 더 자연
 스러웠다. 곁다리 기능의 비용 방어(무료 티어)와 §0-6 안전 요구를 동시에 만족시켜 Mistral을 확정했다.
 
+### 5) Claude로 전환 (2026-12-31)
+
+Anthropic 키가 생겨 SPEC.md §8의 기본값으로 돌아간다. Anthropic의 OpenAI 호환 주소(`https://api.anthropic.com/v1`)와
+`claude-haiku-5-5`를 쓴다. 이 모델은 `temperature`를 400으로 거부하므로 요청에서 그 필드를 뺐다.
+
 ## 검토한 대안(Alternatives)
 
 | 대안 | 기각 이유 |

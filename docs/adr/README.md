@@ -14,7 +14,7 @@
 | [0007](./0007-survival-score-sql-signals-java-compose.md) | `survival_score` — 시공간 신호는 SQL 뷰, 가중치 조립은 순수 함수 | 승인 |
 | [0008](./0008-recommendations-scenario-weighted-ranking.md) | 추천(`/recommendations`) — survival_score에 시나리오 가중을 얹은 2단 랭킹 | 승인 |
 | [0009](./0009-weather-comfort-additive-restore.md) | survival_score comfort — 기온(체감) 신호를 comfort_score에 additive 복원 | 승인 |
-| [0010](./0010-ai-summary-openrouter-provider.md) | AI 한줄 요약 — 프로바이더 중립 OpenAI 호환 클라이언트(현재 Mistral, Anthropic 키 부재로 이탈), 상세 전용 additive | 승인 |
+| [0010](./0010-ai-summary-openrouter-provider.md) | AI 한줄 요약 — 프로바이더 중립 OpenAI 호환 클라이언트(2026-12-31부터 Claude), 상세 전용 additive | 승인 |
 | [0011](./0011-scheduled-public-data-sync.md) | 공공데이터 주기 동기화 — EventBridge Scheduler(Universal Target) → ECS RunTask + Postgres advisory lock | AWS 운영 이력·OCI 이전으로 scheduler 폐기; app lock은 유지 |
 | [0012](./0012-k6-load-explain-index-tuning.md) | 간판 성능 실증 — k6 부하테스트 + EXPLAIN 인덱스 튜닝(V8 만료 제보 인덱스) | 승인 |
 | [0013](./0013-ecs-service-autoscaling.md) | ECS Service Auto Scaling — CPU target tracking, min=1/max=3, 기본 ENABLED | AWS 운영 이력·ADR-0032로 대체 |
