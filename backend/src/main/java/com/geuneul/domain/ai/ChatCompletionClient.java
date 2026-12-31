@@ -20,7 +20,7 @@ import java.util.Optional;
  * <p><b>Anthropic(Claude API) 대신 OpenAI 호환 REST 프로바이더를 쓰는 이유</b>(docs/SPEC.md §8 "AI는 Claude API
  * 기본" 이탈, §0-B 의사결정 프로토콜에 따라 기록): 이 환경에 Anthropic API 키가 없다. 사용자가 보유한
  * 멀티프로바이더 무료/저가 폴백 키체인(base-url·key·model 전부 설정값이라 프로바이더 교체가 config만으로
- * 가능) 중 현재는 Mistral을 프라이머리로 쓴다. 근거는 WORKLOG·ADR-0010에 상세 기록.
+ * 가능) 중 현재는 Claude를 쓴다(2026-12-31 Mistral에서 전환). 근거는 WORKLOG·ADR-0010에 상세 기록.
  *
  * <p>이 클래스는 domain/weather의 WeatherClient 회복탄력 패턴을 그대로 따른다:
  * <ul>
@@ -34,7 +34,6 @@ public class ChatCompletionClient {
 
     private static final Logger log = LoggerFactory.getLogger(ChatCompletionClient.class);
     private static final int MAX_TOKENS = 150;
-    private static final double TEMPERATURE = 0.3;
 
     private final RestClient restClient;
     private final String apiKey;
@@ -44,8 +43,8 @@ public class ChatCompletionClient {
     @Autowired
     public ChatCompletionClient(
             @Value("${ai.summary.api-key:}") String apiKey,
-            @Value("${ai.summary.model:mistral-small-latest}") String model,
-            @Value("${ai.summary.base-url:https://api.mistral.ai/v1}") String baseUrl,
+            @Value("${ai.summary.model:claude-haiku-5-5}") String model,
+            @Value("${ai.summary.base-url:https://api.anthropic.com/v1}") String baseUrl,
             RestClient.Builder builder) {
         this.apiKey = apiKey == null ? "" : apiKey;
         this.model = model;
@@ -68,8 +67,7 @@ public class ChatCompletionClient {
                     List.of(
                             new ChatRequest.Message("system", systemPrompt),
                             new ChatRequest.Message("user", userPrompt)),
-                    MAX_TOKENS,
-                    TEMPERATURE);
+                    MAX_TOKENS);
 
             ChatResponse response = restClient.post()
                     .uri("/chat/completions")
@@ -108,8 +106,7 @@ public class ChatCompletionClient {
     record ChatRequest(
             String model,
             List<Message> messages,
-            @JsonProperty("max_tokens") int maxTokens,
-            double temperature) {
+            @JsonProperty("max_tokens") int maxTokens) {
         record Message(String role, String content) {
         }
     }

@@ -126,8 +126,8 @@ services:
       DATA_GO_KR_SERVICE_KEY: ${DATA_GO_KR_SERVICE_KEY:-}
       SAFETYDATA_SERVICE_KEY: ${SAFETYDATA_SERVICE_KEY:-}
       AI_SUMMARY_API_KEY: ${AI_SUMMARY_API_KEY:-}
-      AI_SUMMARY_BASE_URL: ${AI_SUMMARY_BASE_URL:-https://api.mistral.ai/v1}
-      AI_SUMMARY_MODEL: ${AI_SUMMARY_MODEL:-mistral-small-latest}
+      AI_SUMMARY_BASE_URL: ${AI_SUMMARY_BASE_URL:-https://api.anthropic.com/v1}
+      AI_SUMMARY_MODEL: ${AI_SUMMARY_MODEL:-claude-haiku-5-5}
       S3_BUCKET_NAME: ${S3_BUCKET_NAME:?S3_BUCKET_NAME is required}
       S3_REGION: ${S3_REGION:?S3_REGION is required}
       S3_ENDPOINT: ${S3_ENDPOINT:?S3_ENDPOINT is required}
